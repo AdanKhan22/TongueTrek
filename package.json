@@ -37,5 +37,13 @@
     "topojson-simplify": "^3.0.3",
     "vite": "^5.1.0",
     "world-atlas": "^2.0.2"
-  }
+  },
+  "description": "See which countries you can get by in with the languages you speak, on an interactive globe.",
+  "keywords": [
+    "languages",
+    "travel",
+    "language-learning",
+    "interactive-map",
+    "globe"
+  ]
 }

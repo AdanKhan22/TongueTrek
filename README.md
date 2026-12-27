@@ -2,6 +2,8 @@
 
 **Where in the world can you talk?** Add the languages you speak and a globe lights up with the places where you can chat.
 
+**[Try it live](https://adankhan22.github.io/TongueTrek/)**
+
 ![TongueTrek with English and Urdu added](docs/screenshot.png)
 
 I started this in February 2024 as my second project while learning to code. The answers only ever showed up in the browser console, and then I left it. Now I'm rebuilding it into what I always wanted it to be. The original is still on the `master` branch.

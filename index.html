@@ -3,19 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TongueTrek: where in the world can you talk?</title>
-    <meta name="description" content="Tell TongueTrek the languages you speak and watch the places where you can chat light up." />
+    <title>TongueTrek: which countries can you travel to with your languages?</title>
+    <meta name="description" content="Add the languages you speak and see which countries you can get by in, on an interactive globe. Find out how many people you can talk to and which language to learn next." />
+    <meta name="author" content="Adan Khan" />
     <meta name="theme-color" content="#2563d9" />
-    <meta property="og:title" content="TongueTrek: where in the world can you talk?" />
-    <meta property="og:description" content="Add the languages you speak and see the world light up." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://adankhan22.github.io/TongueTrek/" />
-    <meta property="og:image" content="https://adankhan22.github.io/TongueTrek/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://adankhan22.github.io/TongueTrek/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TongueTrek" />
+    <meta property="og:url" content="https://adankhan22.github.io/TongueTrek/" />
+    <meta property="og:title" content="Where in the world can you talk?" />
+    <meta property="og:description" content="Add the languages you speak and watch the globe light up with the places where you can chat." />
+    <meta property="og:image" content="https://adankhan22.github.io/TongueTrek/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A world map with countries lit up, and a speech bubble: I speak English and Urdu. I can chat with 2.2 billion people." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TongueTrek",
+        "url": "https://adankhan22.github.io/TongueTrek/",
+        "image": "https://adankhan22.github.io/TongueTrek/og.png",
+        "description": "See which countries you can get by in with the languages you speak, and which language to learn next.",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "author": { "@type": "Person", "name": "Adan Khan", "url": "https://github.com/AdanKhan22" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>TongueTrek shows which countries you can get by in with the languages you speak. It needs JavaScript to draw the globe.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
