@@ -1,0 +1,34 @@
+.world { position: sticky; top: 0; height: 100svh; overflow: hidden; user-select: none; }
+.world canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.world canvas:active { cursor: grabbing; }
+@media (min-width: 901px) { .world canvas { mask-image: linear-gradient(90deg, transparent, #000 5rem); } }
+.hellos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hello { position: absolute; left: 0; top: 0; width: max-content; }
+.hello span {
+  position: relative; display: block; padding: .5rem 1rem; border-radius: 22px; translate: -14px calc(-100% - 14px);
+  background: var(--white); color: var(--navy); font-weight: 600; font-size: 1.15rem; line-height: 1.4;
+  box-shadow: 0 10px 22px -8px rgb(13 34 92 / .55);
+  transform-origin: 14px calc(100% + 14px); scale: 0; opacity: 0;
+  transition: scale .25s var(--out), opacity .2s;
+}
+.hello span::after { content: ""; position: absolute; left: 14px; top: calc(100% - 1px); width: 18px; height: 15px; background: var(--white); clip-path: path("M0 0H18C14 6 8 12 0 15Z"); }
+.hello[data-show="true"] span { scale: 1; opacity: 1; transition: scale .6s var(--spring), opacity .15s; }
+
+.tip { position: absolute; left: 14px; top: 16px; pointer-events: none; padding: .35rem .75rem; border-radius: 12px; background: var(--navy); font-weight: 600; font-size: .95rem; width: max-content; }
+.tip span { margin-left: .5rem; font-weight: 400; color: var(--on-blue); }
+.world-tools { position: absolute; right: 1.5rem; top: 1.1rem; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.zoom { display: grid; gap: .3rem; }
+.zoom button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--blue-deep); transition: background .2s, scale .4s var(--spring); }
+.zoom button:hover { background: var(--blue-ink); }
+.zoom button:active { scale: .9; }
+.legend { position: absolute; left: 50%; bottom: 1.3rem; translate: -50%; display: flex; gap: 1.2rem; padding: .5rem 1.1rem; border-radius: 99px; background: var(--blue-deep); font-weight: 600; font-size: .92rem; white-space: nowrap; }
+.legend li { display: flex; align-items: center; gap: .45rem; }
+.legend i { width: 14px; height: 14px; border-radius: 50%; }
+@media (max-width: 900px) {
+  .world { height: 44svh; z-index: 3; background: var(--blue); }
+  .world-tools { right: .75rem; top: auto; bottom: .6rem; }
+  .world-tools .pills button { padding: .3rem .7rem; font-size: .82rem; }
+  .zoom { display: none; }
+  .legend { left: .75rem; bottom: .7rem; translate: none; gap: .3rem; flex-direction: column; border-radius: 14px; padding: .5rem .75rem; font-size: .78rem; background: rgb(27 76 176 / .9); }
+  .hello span { font-size: .95rem; padding: .3rem .75rem; }
+}

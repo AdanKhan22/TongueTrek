@@ -1,0 +1,48 @@
+.speak { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 6rem 3rem; max-width: 40rem; }
+.speak h1 { font-size: clamp(2.6rem, 1.300rem + 3.900vw, 5rem); letter-spacing: -.035em; line-height: 1.02; }
+.speak h1 em { color: var(--sun); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lead { margin-top: 1.1rem; font-size: 1.2rem; color: var(--on-blue); max-width: 32rem; }
+.lead b { color: var(--white); font-weight: 800; }
+
+.speak-bubble {
+  position: relative; z-index: 3; width: 100%; margin-top: 2rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+  padding: 1.15rem 1.4rem; border-radius: 30px; cursor: text;
+  background: var(--white); color: var(--navy); font-size: 1.35rem;
+  box-shadow: 0 18px 40px -14px rgb(13 34 92 / .55);
+}
+.speak-bubble::after { /* tail, like the bubbles in the original artwork */
+  content: ""; position: absolute; left: 42px; top: calc(100% - 1px); width: 30px; height: 26px;
+  background: var(--white); clip-path: path("M0 0H30C24 10 14 20 0 26Z"); pointer-events: none;
+}
+.speak-bubble:focus-within { outline: 4px solid var(--sun); outline-offset: 0; }
+.speak-bubble label { font-weight: 800; }
+.speak-bubble input { flex: 1 1 8rem; min-width: 7rem; border: 0; background: none; outline: 0; padding-block: .3rem; }
+.speak-bubble input::placeholder { color: #656d92; opacity: 1; }
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem .3rem .9rem; border-radius: 99px;
+  background: var(--sun); color: var(--navy); font-weight: 800; animation: pop .5s var(--spring);
+}
+.chip:hover { background: #ffe27d; }
+@keyframes pop { from { scale: .6; } }
+
+.options { position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 4; padding: .5rem; border-radius: 24px; background: var(--white); box-shadow: 0 24px 50px -12px rgb(13 34 92 / .6); font-size: 1.05rem; cursor: default; }
+.options li { display: flex; align-items: baseline; gap: .7rem; padding: .6rem .9rem; border-radius: 16px; cursor: pointer; }
+.options li b { font-weight: 800; }
+.options li span { color: var(--navy-soft); }
+.options li small { margin-left: auto; color: var(--navy-soft); font-size: .85rem; white-space: nowrap; }
+.options li[aria-selected="true"] { background: var(--sky); }
+.options .none { cursor: default; color: var(--navy-soft); }
+
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin-top: 2.300rem; }
+.quick > span { font-weight: 600; color: var(--on-blue); }
+.kin { display: flex; gap: .7rem; margin-top: 1.4rem; max-width: 32rem; color: var(--on-blue); cursor: pointer; }
+.kin input { width: 1.25rem; height: 1.25rem; margin-top: .15rem; flex: none; }
+.speak .go { margin-top: 1.8rem; font-size: 1.1rem; }
+@media (max-width: 900px) {
+  .speak { min-height: 0; padding-block: 1.25rem 2rem; max-width: none; }
+  .speak h1 { font-size: clamp(2.1rem, 9.500vw, 3.4rem); }
+  .lead { font-size: 1.05rem; margin-top: .7rem; }
+  .speak-bubble { margin-top: 1.25rem; padding: .85rem 1.1rem; font-size: 1.15rem; border-radius: 24px; }
+  .options li span { display: none; }
+}

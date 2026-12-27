@@ -1,18 +1,15 @@
-import React from "react";
 import "./navbar.css";
+import Logo from "./Logo.jsx";
 
-//Futher Properties to be Added
-
-export default function NavBar() {
+export default function Navbar({ started }) {
   return (
-    <>
-      <div className="navbar">
-        <a href="#" class="logo">
-          Your Logo
-        </a>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-      </div>
-    </>
+    <header className="navbar">
+      <a href="#top" className="logo" aria-label="TongueTrek, back to top"><Logo /></a>
+      <nav aria-label="Sections">
+        {started && <a href="#places">Your places</a>}
+        {started && <a href="#learn">Learn next</a>}
+        <a href="#about">About</a>
+      </nav>
+    </header>
   );
 }

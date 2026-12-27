@@ -1,0 +1,6 @@
+.origin img { width: 100%; height: auto; margin-block: 2rem; padding: 1.5rem; border-radius: 28px; background: #f2f2f7; }
+.origin details { padding: 1rem 1.3rem; border-radius: 20px; background: var(--blue-deep); }
+.origin summary { font-weight: 800; cursor: pointer; }
+.origin details p { margin-top: .9rem; color: var(--on-blue); }
+.origin a:hover { color: var(--sun); }
+.made { margin-top: 1.8rem; }

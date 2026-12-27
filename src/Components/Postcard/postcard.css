@@ -1,0 +1,3 @@
+.postcard { width: 100%; height: auto; margin-top: 1.8rem; border-radius: 20px; border: 8px solid var(--white); rotate: -1.5deg; box-shadow: 0 26px 50px -18px rgb(13 34 92 / .7); transition: rotate .7s var(--spring); }
+.postcard:hover { rotate: 0deg; }
+.postcard-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }

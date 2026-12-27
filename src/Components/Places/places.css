@@ -1,0 +1,21 @@
+.regions { margin-top: 1.6rem; }
+.tier { margin-top: 2.4rem; }
+.tier h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.35rem; }
+.tier h3 i { width: 18px; height: 18px; border-radius: 50%; background: var(--sun); }
+.tier[data-tier="2"] h3 i { background: var(--lime); }
+.tier[data-tier="1"] h3 i { background: var(--teal); }
+.tier h3 span { font-weight: 600; font-size: 1rem; letter-spacing: 0; color: var(--on-blue); }
+.tier > p { color: var(--on-blue); margin-top: .2rem; }
+.tier ul { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; margin: .8rem -.6rem 0; }
+.tier li button { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 52px; padding: .45rem .6rem; border-radius: 14px; text-align: left; transition: background .2s; }
+.tier li button:hover { background: var(--blue-deep); }
+.tier li button .flag { transition: rotate .5s var(--spring), scale .5s var(--spring); }
+.tier li button:hover .flag { rotate: -6deg; scale: 1.1; }
+.tier li button[aria-pressed="true"] { background: var(--white); color: var(--navy); }
+.tier li span { font-weight: 600; line-height: 1.25; }
+.tier li small { margin-left: auto; font-size: .88rem; color: var(--on-blue); text-align: right; white-space: nowrap; }
+.tier li button[aria-pressed="true"] small { color: var(--navy-soft); }
+.more { margin-top: .5rem; padding: .5rem 0; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.more:hover { color: var(--sun); }
+.nothing { margin-top: 2rem; font-size: 1.1rem; }
+@media (max-width: 1180px) { .tier ul { grid-template-columns: 1fr; } }
