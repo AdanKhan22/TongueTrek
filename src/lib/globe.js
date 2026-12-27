@@ -269,7 +269,7 @@ export class Globe {
         const gap = (a) => Math.hypot(a[0] - other[0], a[1] - other[1]) || 1;
         this.zoomBy(gap(p) / gap(was), [(p[0] + other[0]) / 2, (p[1] + other[1]) / 2]);
       } else {
-        const k = 57.3 / this.projection.scale();
+        const k = 57.3 / (this.projection ??= this.project()).scale();
         const dx = (p[0] - was[0]) * k;
         const dy = this.view === "map" ? 0 : (was[1] - p[1]) * k;
         if (this.view === "map") this.pan(this.panY + p[1] - was[1]);

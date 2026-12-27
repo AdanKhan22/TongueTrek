@@ -47,6 +47,13 @@ export default function World({ spoken, relatives, world, previewed, selected, o
       onHover: (id, at) => setTip(id ? { id, at } : null),
       onFrame: (globe) => {
         const placed = [];
+        // The menu and map buttons float over the globe, so bubbles steer clear of them.
+        const origin = canvas.current.getBoundingClientRect();
+        const taken = [...document.querySelectorAll(".navbar a, .world-tools button")].map((el) => el.getBoundingClientRect()).filter((b) => b.width);
+        const blocked = (x, y, w, h) => taken.some((b) => {
+          const [left, top] = [x - 14 + origin.left, y - 14 - h + origin.top];
+          return left < b.right + 6 && left + w > b.left - 6 && top < b.bottom + 4 && top + h + 14 > b.top - 4;
+        });
         for (const { id } of hellosRef.current) {
           const el = bubbles.current.get(id);
           if (!el) continue;
@@ -54,7 +61,7 @@ export default function World({ spoken, relatives, world, previewed, selected, o
           const [x, y] = globe.projection(at) ?? [-999, -999];
           const w = el.offsetWidth;
           const fits = x > 10 && x + w < globe.w && y > 60 && y < globe.h - 20;
-          const show = fits && globe.visible(at, 0.3) && id !== globe.selected && !placed.some(([a, b, c]) => x < a + c + 14 && a < x + w + 14 && Math.abs(y - b) < 58);
+          const show = fits && globe.visible(at, 0.3) && id !== globe.selected && !blocked(x, y, w, el.offsetHeight) && !placed.some(([a, b, c]) => x < a + c + 14 && a < x + w + 14 && Math.abs(y - b) < 58);
           if (show) placed.push([x, y, w]);
           el.style.translate = `${x}px ${y}px`;
           el.dataset.show = show;
