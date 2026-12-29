@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./speak.css";
 import Icon from "../Common/Icon.jsx";
+import { phone } from "../../lib/phone.js";
 import { bigNumber, languageById, relativesOf, searchLanguages, worldPopulation } from "../../lib/engine.js";
 
 const name = (id) => languageById.get(id).name;
@@ -48,7 +49,16 @@ export default function Speak({ spoken, relatives, world, onAdd, onRemove, onRel
     onAdd(id);
     setQuery("");
     setActive(0);
-    input.current?.focus({ preventScroll: true });
+    if (phone.matches) {
+      // Put the keyboard away and go watch the globe light up.
+      input.current?.blur();
+      scrollTo({ top: 0 });
+    } else input.current?.focus({ preventScroll: true });
+  };
+  const onFocus = () => {
+    setOpen(true);
+    // Leave room for the suggestions above the on-screen keyboard, once it has slid in.
+    if (phone.matches || innerHeight <= 500) setTimeout(() => document.activeElement === input.current && input.current.parentElement.scrollIntoView({ block: "start" }), 250);
   };
   const onKey = (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -91,13 +101,13 @@ export default function Speak({ spoken, relatives, world, onAdd, onRemove, onRel
           </button>
         ))}
         <input
-          id="speak-input" ref={input} type="text" autoComplete="off" spellCheck="false"
+          id="speak-input" ref={input} type="text" autoComplete="off" autoCorrect="off" autoCapitalize="off" enterKeyHint="done" spellCheck="false"
           role="combobox" aria-expanded={showList} aria-controls={listId} aria-autocomplete="list"
           aria-activedescendant={showList && found[active] ? `${listId}-${found[active].id}` : undefined}
           placeholder={spoken.length ? "and…" : "Urdu, Spanish…"}
           value={query}
           onChange={(e) => { setQuery(e.target.value); setActive(0); setOpen(true); }}
-          onFocus={() => setOpen(true)} onBlur={() => setOpen(false)} onKeyDown={onKey}
+          onFocus={onFocus} onBlur={() => setOpen(false)} onKeyDown={onKey}
         />
         <ul id={listId} role="listbox" aria-label="Languages" className="options" hidden={!showList}>
           {found.map((l, i) => (

@@ -34,8 +34,13 @@
 .boost { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; }
 .boost b { font-weight: 800; }
 .boost .btn { flex: none; }
-@media (max-width: 900px) {
-  .country { position: fixed; bottom: .6rem; width: calc(100% - 1.2rem); max-height: 54svh; overflow: auto; z-index: 9; padding: 1rem 1.1rem; }
+@media (max-width: 500px), (max-width: 900px) and (orientation: portrait) {
+  .country { position: fixed; bottom: calc(var(--bar) + .5rem); width: calc(100% - 1.2rem); max-width: 33rem; max-height: calc(100svh - var(--strip) - var(--bar) - 1.5rem); overflow: auto; overscroll-behavior: contain; padding: 1rem 1.1rem; border-radius: 24px; }
   .country .flag { width: 42px; height: 32px; }
   .country-body { gap: 1rem; }
+  .verdict { margin-top: .8rem; padding: .55rem .9rem; }
+}
+@media (max-width: 360px) { .country-body { grid-template-columns: 1fr; } .boost { flex-direction: column; align-items: stretch; } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .country { bottom: .5rem; width: calc(100% - 1rem); max-height: calc(100% - 1rem); overflow: auto; padding: 1rem 1.1rem; border-radius: 22px; }
 }

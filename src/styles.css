@@ -63,12 +63,18 @@ p { text-wrap: pretty; }
 .pills button:active { scale: .94; }
 .pills button[aria-pressed="true"] { background: var(--white); color: var(--navy); }
 
-@media (max-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .layout .world, .layout .story { grid-column: 1; grid-row: auto; }
-  .layout .story { padding-inline: 1.25rem; position: relative; z-index: 2; background: var(--blue); }
-  html { scroll-padding-top: 45svh; }
-  .section { max-width: none; padding-block: 2.75rem; }
+@media (max-width: 500px), (max-width: 900px) and (orientation: portrait) {
+  :root { --globe: 46svh; --strip: 25svh; --bar: calc(3.75rem + env(safe-area-inset-bottom)); }
+  html { scroll-padding-top: 0; }
+  .layout { display: block; position: relative; padding-top: var(--globe); }
+  .layout .story { padding-inline: 1.25rem; }
+  .story:has(#places) { padding-bottom: var(--bar); }
+  .section { max-width: none; padding-block: 2.5rem; scroll-margin-top: 0; }
+  #places, #learn { scroll-margin-top: calc(var(--strip) - 1rem); }
+  .btn { min-height: 48px; }
+  .btn.small { min-height: 44px; }
+  .pills { gap: .5rem; }
+  .pills button { min-height: 44px; padding-inline: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

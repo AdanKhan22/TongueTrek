@@ -2,11 +2,30 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./world.css";
 import { COLORS, Globe } from "../../lib/globe.js";
 import { TIERS, languageById, placeById, places } from "../../lib/engine.js";
+import { phone } from "../../lib/phone.js";
 import { greeting } from "../../lib/speech.js";
 import CountryCard from "../CountryCard/CountryCard.jsx";
 import Icon from "../Common/Icon.jsx";
 
 const HELLOS = [["FR", "fr"], ["IT", "it"], ["CN", "zh"], ["BR", "pt"], ["PK", "ur"], ["KE", "sw"], ["JP", "ja"], ["EG", "ar"], ["MX", "es"], ["US", "en"], ["ID", "id"], ["TR", "tr"], ["ZA", "zu"], ["AR", "es"], ["NZ", "mi"]];
+
+/** On phones: the whole globe at the top of the page, a strip beside the lists, out of the way elsewhere. */
+function useMode() {
+  const [mode, setMode] = useState("full");
+  useEffect(() => {
+    const read = () => {
+      const tall = innerHeight;
+      const top = (id, none) => document.getElementById(id)?.getBoundingClientRect().top ?? none;
+      const beside = top("places", Infinity) < tall * 0.5 && top("postcard", Infinity) > tall * 0.4;
+      setMode(!phone.matches || scrollY < tall * 0.46 ? "full" : beside ? "strip" : "away");
+    };
+    read();
+    addEventListener("scroll", read, { passive: true });
+    addEventListener("resize", read);
+    return () => { removeEventListener("scroll", read); removeEventListener("resize", read); };
+  }, []);
+  return mode;
+}
 
 /** Which greeting floats over which country. */
 function pickHellos(spoken, scores, previewed) {
@@ -37,6 +56,7 @@ export default function World({ spoken, relatives, world, previewed, selected, o
   const lastSpoken = useRef(null);
   const [view, setView] = useState("globe");
   const [tip, setTip] = useState(null);
+  const mode = useMode();
   const hellos = useMemo(() => pickHellos(spoken, world.scores, previewed), [spoken, world, previewed]);
 
   useEffect(() => { hellosRef.current = hellos; globe.current?.wake(); }, [hellos]);
@@ -94,17 +114,17 @@ export default function World({ spoken, relatives, world, previewed, selected, o
   useEffect(() => { if (previewed?.unlocked.length) globe.current.flyTo(placeById.get(previewed.unlocked[0]).at); }, [previewed]);
   useEffect(() => {
     globe.current.select(selected);
-    globe.current.setHold(Boolean(selected || previewed));
     if (!selected) return;
     // On wide screens the card sits over the lower half, so aim below the country to lift it clear.
     const [lon, lat] = placeById.get(selected).at;
-    globe.current.flyTo([lon, matchMedia("(min-width: 901px)").matches ? lat - 24 : lat]);
-  }, [selected, previewed]);
+    globe.current.flyTo([lon, phone.matches ? lat : lat - 24]);
+  }, [selected]);
+  useEffect(() => { globe.current.setHold(Boolean(selected || previewed || mode === "away")); }, [selected, previewed, mode]);
   useEffect(() => { globe.current.setView(view); }, [view]);
 
   const tipScore = tip && world.scores.get(tip.id);
   return (
-    <section className="world" aria-label="World map">
+    <section className="world" data-mode={mode} aria-label="World map">
       <canvas ref={canvas} role="img" aria-label={spoken.length ? `Globe with ${world.talkable} places lit up where you could get by. The same places are listed under Your places.` : "A globe waiting to light up"} />
       <div className="hellos" aria-hidden="true">
         {hellos.map((h) => (
@@ -130,7 +150,7 @@ export default function World({ spoken, relatives, world, previewed, selected, o
         </div>
       </div>
       {spoken.length > 0 && !selected && (
-        <ul className="legend">
+        <ul className="legend" data-preview={Boolean(previewed)}>
           {previewed
             ? <li><i style={{ background: COLORS.preview }} />{previewed.unlocked.length ? `${languageById.get(previewed.id).name} would open these up` : `${languageById.get(previewed.id).name} adds people, not new places`}</li>
             : [3, 2, 1].map((t) => <li key={t}><i style={{ background: COLORS.tier[t] }} />{TIERS[t].label}</li>)}
